@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('https://assets.awwwards.com/assets/fonts/inter-tight/InterTight-VariableFont_wght.ttf')
+    format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-paper-2: #f8fafc;
+  --color-paper-3: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-mute: #64748b;
+  --color-brand: #059669;
+  --color-brand-deep: #047857;
+  --color-brand-soft: #ecfdf5;
+  --color-gold: #b45309;
+  --color-gold-soft: #fffbeb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 24px 48px -32px rgb(15 23 42 / 0.22);
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.card:hover {
+  border-color: #cbd5e1;
+  box-shadow:
+    0 2px 4px rgb(15 23 42 / 0.05),
+    0 40px 64px -34px rgb(15 23 42 / 0.3);
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(226 232 240 / 0.95);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.05),
+    0 32px 64px -34px rgb(15 23 42 / 0.35);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background: rgb(255 255 255 / 0.9);
+  backdrop-filter: blur(8px);
+  padding: 0.3rem 0.8rem;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #334155;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+.pill-brand {
+  border-color: #a7f3d0;
+  background: rgb(236 253 245 / 0.94);
+  color: var(--color-brand-deep);
+}
+
+.pill-gold {
+  border-color: #fde68a;
+  background: rgb(255 251 235 / 0.94);
+  color: var(--color-gold);
+}
+
+.field {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: #ffffff;
+  padding: 0.625rem 0.75rem;
+  font-size: 14px;
+  color: var(--color-ink);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px rgb(5 150 105 / 0.12);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(5, 150, 105, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+  }
+}
+.wa-pulse {
+  animation: pulse-ring 2.4s infinite;
+}
